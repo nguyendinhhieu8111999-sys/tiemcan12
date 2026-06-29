@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Thi: Tiệm Cận Của Đồ Thị Hàm Số</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .hidden { display: none !important; }
+        .correct-bg { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .wrong-bg { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        
+        /* Cố định đồng hồ khi cuộn trang */
+        #timer-banner {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans antialiased min-h-screen">
+
+    <div id="intro-screen" class="flex items-center justify-center min-h-screen">
+        <div class="bg-white p-8 rounded-xl shadow-lg max-w-md w-full">
+            <h1 class="text-2xl font-bold text-center text-blue-700 mb-2">HỆ THỐNG THI TRỰC TUYẾN</h1>
+            <p class="text-center text-gray-600 mb-6 font-medium">Chủ đề: Tiệm cận của đồ thị hàm số</p>
+            
+            <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6 text-sm text-blue-800">
+                <ul class="list-disc pl-5 space-y-1">
+                    <li><strong>Thời gian làm bài:</strong> 45 phút</li>
+                    <li><strong>Cấu trúc:</strong> 3 phần (Trắc nghiệm, Đúng/Sai, Trả lời ngắn)</li>
+                    <li><strong>Thang điểm chuẩn 2025:</strong> P1 (3đ) - P2 (4đ) - P3 (3đ)</li>
+                    <li>Hệ thống tự động nộp bài khi hết thời gian.</li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Họ và tên thí sinh</label>
+                    <input type="text" id="student-name" class="w-full border border-gray-300 px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Nhập họ tên đầy đủ...">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Lớp</label>
+                    <input type="text" id="student-class" class="w-full border border-gray-300 px-4 py-2 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Ví dụ: 12A1...">
+                </div>
+                <button onclick="startQuiz()" class="w-full bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition duration-200 mt-4 shadow-md">
+                    Bắt Đầu Thi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz-screen" class="hidden">
+        <div id="timer-banner" class="bg-white/90 border-b shadow-sm py-3 px-4">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <div>
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider">Thí sinh</p>
+                        <p id="display-name" class="font-bold text-blue-800"></p>
+                    </div>
+                    <div class="border-l pl-4">
+                        <p class="text-xs text-gray-500 uppercase font-bold tracking-wider">Lớp</p>
+                        <p id="display-class" class="font-bold text-blue-800"></p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 bg-red-50 border border-red-200 px-4 py-2 rounded-lg">
+                    <svg class="w-5 h-5 text-red-600 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span id="time-display" class="font-mono text-xl font-bold text-red-600">45:00</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-4xl mx-auto py-8 px-4">
+            <form id="quiz-form" class="space-y-10">
+                <section>
+                    <h2 class="text-xl font-bold bg-blue-100 text-blue-800 px-4 py-2 rounded mb-6">PHẦN 1. TRẮC NGHIỆM NHIỀU PHƯƠNG ÁN (3.0 Điểm)</h2>
+                    
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q1">
+                        <p class="font-bold mb-3">Câu 1. Đường tiệm cận ngang của đồ thị hàm số $y = \frac{3x - 2}{x + 1}$ có phương trình là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q1" value="A"> A. $y = 3$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q1" value="B"> B. $y = -2$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q1" value="C"> C. $x = -1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q1" value="D"> D. $y = -1$</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Giới hạn của hàm số khi $x \to \pm\infty$ là $\lim_{x \to \pm\infty} \frac{3x - 2}{x + 1} = 3$. Vậy TCN là $y = 3$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q2">
+                        <p class="font-bold mb-3">Câu 2. Đồ thị hàm số $y = \frac{2x + 1}{x - 3}$ có đường tiệm cận đứng là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q2" value="A"> A. $x = 2$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q2" value="B"> B. $x = -3$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q2" value="C"> C. $x = 3$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q2" value="D"> D. $y = 2$</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Nghiệm của mẫu số là $x = 3$. Thay $x = 3$ vào tử số khác 0, vậy $x = 3$ là TCĐ.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q3">
+                        <p class="font-bold mb-3">Câu 3. Số đường tiệm cận (đứng và ngang) của đồ thị hàm số $y = \frac{1}{x^2 - 4}$ là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q3" value="A"> A. 1</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q3" value="B"> B. 2</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q3" value="C"> C. 3</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q3" value="D"> D. 0</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> TCN $y=0$. Mẫu $x^2 - 4 = 0 \Leftrightarrow x = \pm 2$ (2 TCĐ). Tổng số tiệm cận là 3.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q4">
+                        <p class="font-bold mb-3">Câu 4. Đồ thị hàm số $y = \frac{x^2 - 3x + 2}{x - 1}$ có bao nhiêu đường tiệm cận đứng?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q4" value="A"> A. 0</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q4" value="B"> B. 1</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q4" value="C"> C. 2</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q4" value="D"> D. 3</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Rút gọn hàm số: $y = \frac{(x-1)(x-2)}{x-1} = x - 2$ (với $x \ne 1$). Giới hạn tại $x=1$ là một số hữu hạn nên không có tiệm cận đứng.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q5">
+                        <p class="font-bold mb-3">Câu 5. Phương trình đường tiệm cận xiên của đồ thị hàm số $y = \frac{2x^2 - x + 1}{x - 1}$ là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q5" value="A"> A. $y = 2x + 1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q5" value="B"> B. $y = 2x - 1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q5" value="C"> C. $y = 2x + 3$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q5" value="D"> D. $y = 2x$</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Thực hiện phép chia đa thức: $2x^2 - x + 1 = (2x + 1)(x - 1) + 2$. Vậy TCX là $y = 2x + 1$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q6">
+                        <p class="font-bold mb-3">Câu 6. Tọa độ giao điểm $I$ của hai đường tiệm cận của đồ thị hàm số $y = \frac{x - 3}{2x + 1}$ là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q6" value="A"> A. $I\left(-\frac{1}{2}; \frac{1}{2}\right)$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q6" value="B"> B. $I\left(\frac{1}{2}; -\frac{1}{2}\right)$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q6" value="C"> C. $I\left(-\frac{1}{2}; 1\right)$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q6" value="D"> D. $I\left(3; \frac{1}{2}\right)$</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> TCĐ: $x = -1/2$. TCN: $y = 1/2$. Giao điểm là $I(-1/2; 1/2)$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q7">
+                        <p class="font-bold mb-3">Câu 7. Đường tiệm cận ngang của đồ thị hàm số $y = \frac{x^2 + 1}{x^3 - x}$ là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q7" value="A"> A. $y = 1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q7" value="B"> B. $y = 0$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q7" value="C"> C. $y = -1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q7" value="D"> D. Không có tiệm cận ngang.</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Bậc tử (2) nhỏ hơn bậc mẫu (3) nên giới hạn khi $x \to \pm\infty$ luôn bằng 0. TCN: $y = 0$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q8">
+                        <p class="font-bold mb-3">Câu 8. Đồ thị hàm số $y = x + 1 + \frac{2}{x - 2}$ có đường tiệm cận xiên là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q8" value="A"> A. $y = x + 1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q8" value="B"> B. $y = x - 2$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q8" value="C"> C. $y = x + 3$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q8" value="D"> D. $y = x$</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Khi $x \to \pm\infty$, phần $\frac{2}{x-2} \to 0$, do đó đồ thị sát với đường thẳng $y = x + 1$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q9">
+                        <p class="font-bold mb-3">Câu 9. Cho hàm số $y = f(x)$ xác định trên $\mathbb{R} \setminus \{1\}$, liên tục trên mỗi khoảng xác định và có: $\lim_{x \to 1^-} f(x) = +\infty$, $\lim_{x \to 1^+} f(x) = -\infty$ và $\lim_{x \to \pm\infty} f(x) = 2$. Tổng số đường tiệm cận đứng và tiệm cận ngang của đồ thị là:</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q9" value="A"> A. 1</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q9" value="B"> B. 2</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q9" value="C"> C. 3</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q9" value="D"> D. 4</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Có 1 TCĐ $x = 1$ (do giới hạn tiến tới $\infty$) và 1 TCN $y = 2$. Tổng là 2.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q10">
+                        <p class="font-bold mb-3">Câu 10. Đồ thị hàm số $y = \frac{\sqrt{x^2 - 1}}{x}$ có bao nhiêu đường tiệm cận ngang?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q10" value="A"> A. 1</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q10" value="B"> B. 2</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q10" value="C"> C. 0</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q10" value="D"> D. 3</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> $\lim_{x \to +\infty} y = 1$ và $\lim_{x \to -\infty} y = -1$. Hàm số có 2 đường TCN là $y=1$ và $y=-1$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q11">
+                        <p class="font-bold mb-3">Câu 11. Khẳng định nào sau đây là <strong>SAI</strong> khi nói về các đường tiệm cận?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q11" value="A"> A. Đồ thị đa thức bậc 3 không có TCN và TCĐ.</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q11" value="B"> B. Nếu $\lim_{x \to x_0^+} f(x) = +\infty$ thì $x = x_0$ là TCĐ.</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q11" value="C"> C. Đồ thị hàm số không thể cắt TCN của chính nó.</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q11" value="D"> D. Hàm phân thức $y = \frac{ax+b}{cx+d}$ luôn có đúng 2 tiệm cận (với $c \ne 0, ad - bc \ne 0$).</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Đáp án C sai. Đồ thị hoàn toàn có thể cắt đường tiệm cận ngang ở các giá trị hữu hạn của $x$ (ví dụ: $y = \frac{x}{x^2+1}$).
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p1q12">
+                        <p class="font-bold mb-3">Câu 12. Đồ thị hàm số nào dưới đây <strong>không</strong> có đường tiệm cận?</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q12" value="A"> A. $y = \frac{x}{x^2 + 1}$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q12" value="B"> B. $y = x^3 - 3x + 1$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q12" value="C"> C. $y = \frac{1}{x}$</label>
+                            <label class="block p-3 border rounded cursor-pointer hover:bg-gray-50"><input type="radio" name="p1q12" value="D"> D. $y = x + \frac{1}{x}$</label>
+                        </div>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> Hàm đa thức (bậc 3, bậc 4,...) liên tục trên $\mathbb{R}$ và tiến ra vô cực khi $x \to \pm\infty$ nên không bao giờ có tiệm cận.
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold bg-blue-100 text-blue-800 px-4 py-2 rounded mb-6">PHẦN 2. TRẮC NGHIỆM ĐÚNG/SAI (4.0 Điểm)</h2>
+                    <p class="text-sm text-gray-600 mb-4 italic">Trong mỗi ý a), b), c), d) ở mỗi câu, hãy chọn Đúng (Đ) hoặc Sai (S).</p>
+                    
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border">
+                        <p class="font-bold mb-3">Câu 1. Cho hàm số $y = \frac{x^2 - x - 2}{x - 1}$.</p>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="p-2 border border-gray-300 w-3/4">Mệnh đề</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Đúng</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Sai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="question-block" data-id="p2q1a">
+                                    <td class="p-2 border border-gray-300">a) Đồ thị hàm số có một đường tiệm cận đứng là $x = 1$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1a" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1a" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q1b">
+                                    <td class="p-2 border border-gray-300">b) Đồ thị hàm số có một đường tiệm cận ngang là $y = 1$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1b" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1b" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q1c">
+                                    <td class="p-2 border border-gray-300">c) Đường thẳng $y = x$ là tiệm cận xiên của đồ thị hàm số.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1c" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1c" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q1d">
+                                    <td class="p-2 border border-gray-300">d) Giao điểm của đường tiệm cận đứng và tiệm cận xiên nằm trên trục hoành.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1d" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q1d" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> a) Đúng. b) Sai (Không có TCN vì bậc tử > bậc mẫu). c) Đúng (Chia ra được $y = x - \frac{2}{x-1}$). d) Sai (Giao tại điểm $I(1; 1)$, không nằm trên trục hoành).
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border">
+                        <p class="font-bold mb-3">Câu 2. Cho hàm số $y = \sqrt{x^2 - 2x + 3}$.</p>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="p-2 border border-gray-300 w-3/4">Mệnh đề</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Đúng</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Sai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="question-block" data-id="p2q2a">
+                                    <td class="p-2 border border-gray-300">a) Tập xác định của hàm số là $D = \mathbb{R}$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2a" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2a" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q2b">
+                                    <td class="p-2 border border-gray-300">b) Đồ thị hàm số không có đường tiệm cận đứng.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2b" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2b" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q2c">
+                                    <td class="p-2 border border-gray-300">c) Khi $x \to +\infty$, đồ thị hàm số có tiệm cận xiên là $y = x + 1$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2c" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2c" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q2d">
+                                    <td class="p-2 border border-gray-300">d) Đồ thị hàm số có tất cả 2 đường tiệm cận xiên.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2d" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q2d" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> a) Đúng ($x^2 - 2x + 3 > 0, \forall x$). b) Đúng. c) Sai (Khi $x \to +\infty$, TCX là $y = x - 1$). d) Đúng (Một bên là $y=x-1$, bên kia là $y=-x+1$).
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border">
+                        <p class="font-bold mb-3">Câu 3 (Toán thực tế). Nồng độ thuốc (mg/L) trong máu bệnh nhân sau $t$ (giờ) tiêm là $C(t) = \frac{6t}{t^2 + 1}$ ($t \ge 0$).</p>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="p-2 border border-gray-300 w-3/4">Mệnh đề</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Đúng</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Sai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="question-block" data-id="p2q3a">
+                                    <td class="p-2 border border-gray-300">a) Nồng độ thuốc tại thời điểm $t = 1$ giờ là $3$ mg/L.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3a" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3a" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q3b">
+                                    <td class="p-2 border border-gray-300">b) Hàm số $C(t)$ không có đường tiệm cận ngang trên miền $t \ge 0$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3b" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3b" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q3c">
+                                    <td class="p-2 border border-gray-300">c) Trục hoành ($y = 0$) là đường tiệm cận ngang của đồ thị hàm số $C(t)$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3c" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3c" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q3d">
+                                    <td class="p-2 border border-gray-300">d) Ý nghĩa: Theo thời gian dài, nồng độ thuốc giảm dần tiến về mức $0$ mg/L.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3d" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q3d" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> a) Đúng ($C(1) = 6/2 = 3$). b) Sai. c) Đúng (vì $\lim_{t \to +\infty} C(t) = 0$). d) Đúng.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border">
+                        <p class="font-bold mb-3">Câu 4. Hàm số $f(x)$ liên tục trên $(-\infty; 2) \cup (2; +\infty)$ có: $\lim_{x \to -\infty} f(x) = 2$, $\lim_{x \to +\infty} f(x) = +\infty$, $\lim_{x \to 2^-} f(x) = -\infty$, $\lim_{x \to 2^+} f(x) = 5$.</p>
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-gray-100">
+                                    <th class="p-2 border border-gray-300 w-3/4">Mệnh đề</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Đúng</th>
+                                    <th class="p-2 border border-gray-300 text-center w-16">Sai</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="question-block" data-id="p2q4a">
+                                    <td class="p-2 border border-gray-300">a) Đồ thị hàm số $f(x)$ có đường tiệm cận ngang $y = 2$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4a" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4a" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q4b">
+                                    <td class="p-2 border border-gray-300">b) Đồ thị hàm số $f(x)$ có đường tiệm cận đứng $x = 2$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4b" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4b" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q4c">
+                                    <td class="p-2 border border-gray-300">c) Đồ thị hàm số chắc chắn có đường tiệm cận xiên khi $x \to +\infty$.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4c" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4c" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                                <tr class="question-block" data-id="p2q4d">
+                                    <td class="p-2 border border-gray-300">d) Hàm số $f(x)$ có đúng $2$ đường tiệm cận.</td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4d" value="T" class="w-5 h-5 cursor-pointer"></td>
+                                    <td class="p-2 border border-gray-300 text-center"><input type="radio" name="p2q4d" value="F" class="w-5 h-5 cursor-pointer"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> a) Đúng. b) Đúng (do giới hạn trái ra $-\infty$). c) Sai (Tiến tới vô cực không đồng nghĩa với có TCX, vd Parabol). d) Sai (Chưa rõ hàm bên phía $+\infty$ hình dáng thế nào, có thể có thêm tiệm cận).
+                        </div>
+                    </div>
+                </section>
+
+                <section>
+                    <h2 class="text-xl font-bold bg-blue-100 text-blue-800 px-4 py-2 rounded mb-6">PHẦN 3. TRẢ LỜI NGẮN (3.0 Điểm)</h2>
+                    
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p3q1">
+                        <p class="font-bold mb-3">Câu 1. Cho hàm số $y = \frac{3x^2 - x + 2}{x - 1}$. Khoảng cách từ gốc tọa độ $O(0;0)$ đến đường tiệm cận xiên của đồ thị hàm số bằng bao nhiêu? <i>(Làm tròn đến 2 chữ số thập phân, ví dụ: 1.23)</i></p>
+                        <input type="text" id="p3q1" class="border border-gray-300 px-4 py-2 rounded-lg w-full md:w-1/3 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Nhập đáp án...">
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> TCX là $y = 3x + 2 \Leftrightarrow 3x - y + 2 = 0$. Khoảng cách $d = \frac{|2|}{\sqrt{3^2 + 1^2}} = \frac{2}{\sqrt{10}} \approx 0.63$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p3q2">
+                        <p class="font-bold mb-3">Câu 2. Biết đồ thị hàm số $y = \frac{ax + b}{cx + 1}$ có TCN là $y = 2$, đi qua $A(1; 3)$ và có TCĐ là $x = -0.5$. Tính giá trị của biểu thức $S = a + b + c$.</p>
+                        <input type="text" id="p3q2" class="border border-gray-300 px-4 py-2 rounded-lg w-full md:w-1/3 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Nhập đáp án...">
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> TCĐ $x = -1/c = -1/2 \implies c = 2$. TCN $y = a/c = 2 \implies a = 4$. Đi qua $A(1;3) \implies (4+b)/3 = 3 \implies b = 5$. Tổng $S = 4 + 5 + 2 = 11$.
+                        </div>
+                    </div>
+
+                    <div class="mb-6 p-4 bg-white rounded-lg shadow-sm border question-block" data-id="p3q3">
+                        <p class="font-bold mb-3">Câu 3. Chi phí trung bình để sản xuất $x$ sản phẩm là $C(x) = \frac{150x + 20000}{x}$ (nghìn đồng). Khi công ty nâng cao năng suất cực lớn ($x \to +\infty$), chi phí trung bình cho một sản phẩm tiến gần đến mức bao nhiêu (nghìn đồng)?</p>
+                        <input type="text" id="p3q3" class="border border-gray-300 px-4 py-2 rounded-lg w-full md:w-1/3 focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Nhập đáp án...">
+                        <div class="explanation hidden mt-4 p-3 bg-gray-50 border-l-4 border-green-500 text-sm text-gray-700">
+                            <strong>Giải thích:</strong> $\lim_{x \to +\infty} \frac{150x + 20000}{x} = 150$. (Đường tiệm cận ngang $y = 150$). Đáp án là 150.
+                        </div>
+                    </div>
+                </section>
+
+                <div class="text-center pt-6 pb-12">
+                    <button type="button" onclick="submitQuiz()" id="btn-submit" class="bg-red-600 text-white font-bold py-3 px-10 rounded-lg hover:bg-red-700 transition duration-200 text-lg shadow-lg">
+                        Nộp Bài
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="result-screen" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="bg-white p-8 rounded-xl shadow-2xl max-w-2xl w-full">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                    <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800">Hoàn Thành Bài Thi!</h2>
+                <p class="text-gray-500 mt-2">Hệ thống đã ghi nhận kết quả của <span id="res-name" class="font-bold"></span> (Lớp <span id="res-class" class="font-bold"></span>)</p>
+            </div>
+            
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-6 mb-8 text-center">
+                <p class="text-lg font-medium text-gray-600 uppercase tracking-widest">Điểm số tổng kết</p>
+                <p class="text-6xl font-black text-blue-700 mt-2"><span id="final-score">0</span><span class="text-3xl text-blue-400">/10</span></p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="border rounded-lg p-4 text-center bg-gray-50">
+                    <h3 class="font-bold text-gray-700 mb-2">PHẦN 1 (3 Điểm)</h3>
+                    <p class="text-sm text-gray-500 mb-1">Trắc nghiệm</p>
+                    <p class="text-2xl font-bold text-green-600"><span id="stat-p1">0</span><span class="text-lg text-gray-400">/12</span></p>
+                </div>
+                <div class="border rounded-lg p-4 text-center bg-gray-50">
+                    <h3 class="font-bold text-gray-700 mb-2">PHẦN 2 (4 Điểm)</h3>
+                    <p class="text-sm text-gray-500 mb-1">Đúng/Sai</p>
+                    <p class="text-2xl font-bold text-green-600"><span id="stat-p2">0</span><span class="text-lg text-gray-400">/16</span></p>
+                </div>
+                <div class="border rounded-lg p-4 text-center bg-gray-50">
+                    <h3 class="font-bold text-gray-700 mb-2">PHẦN 3 (3 Điểm)</h3>
+                    <p class="text-sm text-gray-500 mb-1">Trả lời ngắn</p>
+                    <p class="text-2xl font-bold text-green-600"><span id="stat-p3">0</span><span class="text-lg text-gray-400">/3</span></p>
+                </div>
+            </div>
+
+            <button onclick="showReview()" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-lg hover:bg-blue-700 transition duration-200 text-lg shadow-md flex justify-center items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                Xem Lại Chi Tiết Bài Làm
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Cấu hình đáp án chuẩn
+        const correctAnswers = {
+            'p1q1': 'A', 'p1q2': 'C', 'p1q3': 'C', 'p1q4': 'A', 'p1q5': 'A', 'p1q6': 'A', 
+            'p1q7': 'B', 'p1q8': 'A', 'p1q9': 'B', 'p1q10': 'B', 'p1q11': 'C', 'p1q12': 'B',
+            'p2q1a': 'T', 'p2q1b': 'F', 'p2q1c': 'T', 'p2q1d': 'F',
+            'p2q2a': 'T', 'p2q2b': 'T', 'p2q2c': 'F', 'p2q2d': 'T',
+            'p2q3a': 'T', 'p2q3b': 'F', 'p2q3c': 'T', 'p2q3d': 'T',
+            'p2q4a': 'T', 'p2q4b': 'T', 'p2q4c': 'F', 'p2q4d': 'F',
+            'p3q1': '0.63', 'p3q2': '11', 'p3q3': '150'
+        };
+
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzGd-leodYXgk0MnculEubxWZN4EnbrS4iXWBKlIaBnvWVrej2Q49Sg5Dq0t4qHzQrmVw/exec';
+
+        let timerInterval;
+        let timeRemaining = 45 * 60; // 45 phút
+
+        function startQuiz() {
+            const name = document.getElementById('student-name').value.trim();
+            const sClass = document.getElementById('student-class').value.trim();
+
+            if (!name || !sClass) {
+                alert("Vui lòng nhập đầy đủ Họ tên và Lớp trước khi bắt đầu thi!");
+                return;
+            }
+
+            document.getElementById('display-name').textContent = name;
+            document.getElementById('display-class').textContent = sClass;
+            document.getElementById('res-name').textContent = name;
+            document.getElementById('res-class').textContent = sClass;
+
+            document.getElementById('intro-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+
+            startTimer();
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                
+                let m = Math.floor(timeRemaining / 60);
+                let s = timeRemaining % 60;
+                
+                document.getElementById('time-display').innerText = 
+                    (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+
+                if (timeRemaining === 300) {
+                    document.getElementById('time-display').classList.replace('text-red-600', 'text-orange-500');
+                }
+
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Đã hết thời gian làm bài! Hệ thống sẽ tự động nộp bài.");
+                    submitQuiz(true); 
+                }
+            }, 1000);
+        }
+
+        function submitQuiz(autoSubmit = false) {
+            if (!autoSubmit && !confirm("Bạn có chắc chắn muốn nộp bài?")) return;
+
+            const btnSubmit = document.getElementById('btn-submit');
+            btnSubmit.innerHTML = 'Đang gửi dữ liệu...';
+            btnSubmit.disabled = true;
+            btnSubmit.classList.add('opacity-75', 'cursor-not-allowed');
+
+            clearInterval(timerInterval);
+            const timeTakenSeconds = (45 * 60) - timeRemaining;
+            const minutesTaken = Math.floor(timeTakenSeconds / 60);
+            const secondsTaken = timeTakenSeconds % 60;
+            const timeTakenStr = `${minutesTaken} phút ${secondsTaken} giây`;
+
+            let totalScore = 0;
+            let p1Correct = 0, p2CorrectSub = 0, p3Correct = 0;
+            let answersLog = [];
+
+            // --- Chấm điểm Phần 1 (3.0 điểm - 0.25đ/câu) ---
+            answersLog.push("[PHẦN 1]");
+            for (let i = 1; i <= 12; i++) {
+                const qName = `p1q${i}`;
+                const selected = document.querySelector(`input[name="${qName}"]:checked`);
+                const val = selected ? selected.value : 'Chưa chọn';
+                answersLog.push(`Câu ${i}: ${val}`);
+                
+                if (selected && selected.value === correctAnswers[qName]) {
+                    totalScore += 0.25;
+                    p1Correct++;
+                }
+            }
+
+            // --- Chấm điểm Phần 2 (4.0 điểm - Tính lũy tiến chuẩn 2025) ---
+            answersLog.push("\n[PHẦN 2]");
+            for (let i = 1; i <= 4; i++) {
+                let correctCount = 0;
+                ['a', 'b', 'c', 'd'].forEach(sub => {
+                    const id = `p2q${i}${sub}`;
+                    const selected = document.querySelector(`input[name="${id}"]:checked`);
+                    const val = selected ? (selected.value === 'T' ? 'Đúng' : 'Sai') : 'Chưa chọn';
+                    answersLog.push(`Câu ${i}${sub}: ${val}`);
+                    
+                    if (selected && selected.value === correctAnswers[id]) {
+                        correctCount++;
+                        p2CorrectSub++;
+                    }
+                });
+                
+                if (correctCount === 1) totalScore += 0.1;
+                else if (correctCount === 2) totalScore += 0.25;
+                else if (correctCount === 3) totalScore += 0.5;
+                else if (correctCount === 4) totalScore += 1.0;
+            }
+
+            // --- Chấm điểm Phần 3 (3.0 điểm - 1.0đ/câu) ---
+            answersLog.push("\n[PHẦN 3]");
+            for (let i = 1; i <= 3; i++) {
+                const inputVal = document.getElementById(`p3q${i}`).value.trim();
+                answersLog.push(`Câu ${i}: ${inputVal === '' ? 'Bỏ trống' : inputVal}`);
+                if (inputVal === correctAnswers[`p3q${i}`]) {
+                    totalScore += 1.0;
+                    p3Correct++;
+                }
+            }
+
+            // Làm tròn điểm để tránh lỗi số thập phân của JS
+            totalScore = Math.round(totalScore * 100) / 100;
+
+            const payload = {
+                submitDate: new Date().toLocaleString('vi-VN'),
+                name: document.getElementById('student-name').value.trim(),
+                className: document.getElementById('student-class').value.trim(),
+                score: totalScore + "/10",
+                timeTaken: timeTakenStr,
+                answersDetail: answersLog.join(" | ")
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                showResultsUI(totalScore, p1Correct, p2CorrectSub, p3Correct);
+            })
+            .catch(error => {
+                console.error('Lỗi khi gửi:', error);
+                showResultsUI(totalScore, p1Correct, p2CorrectSub, p3Correct);
+            });
+        }
+
+        function showResultsUI(totalScore, p1, p2, p3) {
+            document.getElementById('final-score').textContent = totalScore;
+            document.getElementById('stat-p1').textContent = p1;
+            document.getElementById('stat-p2').textContent = p2;
+            document.getElementById('stat-p3').textContent = p3;
+
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+        }
+
+        function showReview() {
+            document.getElementById('result-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            
+            document.getElementById('btn-submit').classList.add('hidden');
+            document.getElementById('timer-banner').classList.add('hidden');
+
+            const inputs = document.querySelectorAll('input');
+            inputs.forEach(input => input.disabled = true);
+
+            const explanations = document.querySelectorAll('.explanation');
+            explanations.forEach(exp => exp.classList.remove('hidden'));
+
+            // Highlight Phần 1
+            for (let i = 1; i <= 12; i++) {
+                const qName = `p1q${i}`;
+                const options = document.querySelectorAll(`input[name="${qName}"]`);
+                options.forEach(opt => {
+                    const label = opt.closest('label');
+                    if (opt.value === correctAnswers[qName]) {
+                        label.classList.add('correct-bg', 'border-green-500'); 
+                    } else if (opt.checked) {
+                        label.classList.add('wrong-bg', 'border-red-500'); 
+                    }
+                });
+            }
+
+            // Highlight Phần 2
+            const p2qs = [];
+            for(let i=1; i<=4; i++) { ['a','b','c','d'].forEach(sub => p2qs.push(`p2q${i}${sub}`)); }
+            
+            p2qs.forEach(qName => {
+                const options = document.querySelectorAll(`input[name="${qName}"]`);
+                options.forEach(opt => {
+                    const td = opt.closest('td');
+                    if (opt.value === correctAnswers[qName]) {
+                        td.classList.add('correct-bg'); 
+                    } else if (opt.checked) {
+                        td.classList.add('wrong-bg');
+                    }
+                });
+            });
+
+            // Highlight Phần 3
+            for (let i = 1; i <= 3; i++) {
+                const input = document.getElementById(`p3q${i}`);
+                if (input.value.trim() === correctAnswers[`p3q${i}`]) {
+                    input.classList.add('correct-bg', 'text-green-800', 'font-bold');
+                } else {
+                    input.classList.add('wrong-bg', 'text-red-800');
+                }
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
